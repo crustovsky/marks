@@ -72,9 +72,19 @@ Secret, optional: `ANTHROPIC_API_KEY`. Set it with `npm run wrangler secret put 
 | --- | --- |
 | The page itself | Paste an address into the search box and press Enter. Anything that is not an address is a search. |
 | A desktop browser | Drag the bookmarklet from **Settings** to the bookmarks bar. It opens a small window with the page's address and title filled in, and brings the page's icon along when the Worker cannot fetch it. |
+| Chromium or Firefox | The extension in `extension/`: a toolbar button, `Alt+Shift+S`, and **Save link to marks** on links. It opens the same window as the bookmarklet and closes it after the save. See below. |
 | Android | Install the page as an app (browser menu, **Add to Home screen**). It then appears in the share sheet. |
 | iOS | A Shortcut that posts to `/api/add`, see below. |
 | Another browser's bookmarks | **Settings → Import** with the exported HTML file. |
+
+### Browser extension
+
+`extension/` is a small extension for Vivaldi, Chrome, Edge, Zen and Firefox, plain files with no build step. Safari is left to the bookmarklet: an extension there needs Xcode and an Apple developer account.
+
+- **Chromium**: open `chrome://extensions`, turn on developer mode, **Load unpacked** and pick the `extension` folder.
+- **Firefox and Zen** keep only signed extensions past a restart. Sign it once as unlisted, which is free and not published: create API keys at addons.mozilla.org, then `npx web-ext sign --channel unlisted --api-key ... --api-secret ...` in `extension/`, and open the `.xpi` it writes. To try it without signing, load it from `about:debugging`.
+
+On first use it opens its options: enter the address of your marks and allow it to run there. That permission is for your marks only; it lets the extension close the window after a save and hand over the icon of a page the Worker cannot reach. The shortcut can be changed under the browser's extension shortcuts.
 
 ### iOS Shortcut and other scripts
 
@@ -115,7 +125,7 @@ browser ──▶ Cloudflare Access ──▶ Worker (Hono, server-rendered page
 
 Some sites answer a Worker with a login wall or not at all, and hosts on a tailnet, `.local` names and private addresses cannot be reached from a Worker, so they are never asked. For those the edit form has an **Icon** section: an address to fetch the icon from, or a file to upload (PNG, SVG, ICO or WebP, up to 200 KB). Clearing it goes back to finding the icon automatically.
 
-The bookmarklet is the shortcut for such sites. It runs inside the page you are saving, where the icon can be read, and hands it to the window it opens; the icon is then stored like an upload. This happens only for a bookmark that has no icon and whose host is out of the Worker's reach, or that is pinned and still has none. Pressing the bookmarklet on a site you have already saved opens that bookmark, so it is also how an existing one gets its icon.
+The bookmarklet and the extension are the shortcut for such sites. They run inside the page you are saving, where the icon can be read, and hands it to the window it opens; the icon is then stored like an upload. This happens only for a bookmark that has no icon and whose host is out of the Worker's reach, or that is pinned and still has none. Pressing either on a site you have already saved opens that bookmark, so it is also how an existing one gets its icon.
 
 **Data**: `bookmarks` (address, title, note, status `saved`, `later` or `archived`, position in the quick access grid), `bookmark_tags`, `icons`, `icon_sources` (icons set by hand) and `notes`. Quick access and read later are fields, not tags.
 
@@ -142,6 +152,7 @@ worker/page.ts     reads a page's title
 worker/icon.ts     finds a site's icon
 worker/tagger.ts   tag suggestions
 worker/static/     stylesheet, page script, bookmarks import, bookmarklet
+extension/         browser extension, plain files
 test/              vitest
 ```
 
