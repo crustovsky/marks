@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "marks",
+  "version": "1.0",
+  "description": "Save the current page or a link to your marks.",
+  "icons": { "128": "icon.png" },
+  "action": { "default_title": "Save to marks" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+S" } }
+  },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "options_ui": { "page": "options.html" },
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "marks@crustovsky",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

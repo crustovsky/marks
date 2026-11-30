@@ -647,6 +647,7 @@ export const Settings: FC<{ nav: Nav; bookmarklet: string; tagger: boolean }> = 
           </a>
         </p>
         <p>On a site that cannot be reached from here, one on your tailnet or home network say, it also brings the page's icon along.</p>
+        <p>In Chromium browsers and Firefox, the extension in the repository does the same from a toolbar button or Alt+Shift+S, and saves links from the right-click menu.</p>
       </section>
       <section>
         <div class="head">

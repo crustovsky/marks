@@ -37,6 +37,7 @@ Run `npm test` and `npm run check` before calling a change done. For anything th
 - **Content security policy**: set for every response in `worker/index.tsx`. No inline scripts and nothing loaded from other origins; a new script or stylesheet is a new route.
 - **Content from other sites** (titles, icons) is untrusted. Titles go through JSX; icons are served with a sandboxing CSP and only ever used in `<img>`.
 - **Quick notes stay small**: plain text, open or done, nothing else. No editing, titles, tags or markdown; this is not a notes app.
+- **The extension stays thin.** `extension/` is plain Manifest V3 for Chromium and Firefox, no build step. It opens `/add?popup=1` like the bookmarklet; the form and every rule about data stay on the server. Try it with `npm run dev` after a change.
 - **The tagger is optional.** Every path must work with `ANTHROPIC_API_KEY` unset, and a failed API call must never fail a save.
 
 ## Style
