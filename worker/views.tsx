@@ -60,7 +60,7 @@ export const Layout: FC<{ nav: Nav; active?: string; q?: string; tag?: string; c
           <a class="brand" href="/">
             {nav.title}
           </a>
-          <form class="search" action="/go" method="get" role="search">
+          <form id="search" class="search" action="/go" method="get" role="search">
             {tag && <input type="hidden" name="tag" value={tag} />}
             <input
               name="q"
@@ -73,9 +73,10 @@ export const Layout: FC<{ nav: Nav; active?: string; q?: string; tag?: string; c
             />
             <kbd>/</kbd>
           </form>
-          <a class="btn primary" href="/add">
+          {/* Submits the search box, so an address typed or pasted there is the one to add. */}
+          <button class="btn primary" form="search" name="add" value="1">
             Add
-          </a>
+          </button>
         </header>
         <div class="shell">
           <nav class="side" aria-label="Views and tags">

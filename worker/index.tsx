@@ -112,8 +112,10 @@ app.get("/go", (c) => {
   const q = (c.req.query("q") ?? "").trim();
   // Searching from a tag's list stays inside that tag.
   const tag = c.req.query("tag");
-  if (!q) return c.redirect(tag ? `/list?tag=${encodeURIComponent(tag)}` : "/list");
   if (looksLikeUrl(q)) return c.redirect(`/add?url=${encodeURIComponent(q)}`);
+  // The Add button submits the box too; without an address it opens an empty form.
+  if (c.req.query("add")) return c.redirect("/add");
+  if (!q) return c.redirect(tag ? `/list?tag=${encodeURIComponent(tag)}` : "/list");
   return c.redirect(`/list?${new URLSearchParams(tag ? { q, tag } : { q })}`);
 });
 
