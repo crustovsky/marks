@@ -16,13 +16,20 @@ async function open(url, title, source) {
   const { origin } = await chrome.storage.local.get("origin");
   if (!origin) return chrome.runtime.openOptionsPage();
   const query = new URLSearchParams({ popup: "1", url, title });
-  const win = await chrome.windows.create({ url: `${origin}/add?${query}`, type: "popup", width: 480, height: 640 });
   // In session storage, as the background script may be stopped while the form is open.
-  await chrome.storage.session.set({ [`popup:${win.tabs[0].id}`]: { source } });
+  opening = chrome.windows
+    .create({ url: `${origin}/add?${query}`, type: "popup", width: 480, height: 640 })
+    .then((win) => chrome.storage.session.set({ [`popup:${win.tabs[0].id}`]: { source } }));
+  await opening;
 }
+
+// The form can finish loading before its window is noted above, so the
+// listener below waits for that first.
+let opening;
 
 chrome.tabs.onUpdated.addListener(async (tabId, change, tab) => {
   if (change.status !== "complete") return;
+  await opening?.catch(() => {});
   const key = `popup:${tabId}`;
   const { [key]: popup } = await chrome.storage.session.get(key);
   const { origin } = await chrome.storage.local.get("origin");

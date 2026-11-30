@@ -3,3 +3,4 @@ node_modules/
 .dev.vars
 worker-configuration.d.ts
 wrangler.local.jsonc
+web-ext-artifacts/
